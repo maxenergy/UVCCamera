@@ -23,4 +23,19 @@
   -->
 <resources>
     <string name="app_name">USBCameraTest0</string>
+    <string name="dual_camera_title">双目摄像头预览</string>
+    <string name="left_camera">左摄像头</string>
+    <string name="right_camera">右摄像头</string>
+    <string name="connect_cameras">连接摄像头</string>
+    <string name="start_preview">开始预览</string>
+    <string name="stop_preview">停止预览</string>
+    <string name="sync_frames">帧同步</string>
+    <string name="capture">拍照</string>
+    <string name="switch_layout">切换布局</string>
+    <string name="horizontal_layout">水平布局</string>
+    <string name="vertical_layout">垂直布局</string>
+    <string name="camera_not_connected">未连接</string>
+    <string name="camera_connected">已连接</string>
+    <string name="sync_enabled">同步已启用</string>
+    <string name="sync_disabled">同步未启用</string>
 </resources>

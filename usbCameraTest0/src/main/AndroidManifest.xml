@@ -50,6 +50,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 双目摄像头Activity -->
+        <activity
+            android:name="com.serenegiant.usbcameratest0.DualCameraActivity"
+            android:label="双目摄像头"
+            android:exported="true"
+            android:screenOrientation="sensor"
+            android:configChanges="orientation|keyboardHidden|screenSize|screenLayout" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- USB设备连接意图过滤器 -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
     </application>
 
 </manifest>
