@@ -40,9 +40,15 @@ LOCAL_C_INCLUDES := \
 
 LOCAL_CFLAGS := $(LOCAL_C_INCLUDES:%=-I%)
 LOCAL_CFLAGS += -DANDROID_NDK
-LOCAL_CFLAGS += -DLOG_NDEBUG
+# Enable debug logging instead of disabling it
+# LOCAL_CFLAGS += -DLOG_NDEBUG
 LOCAL_CFLAGS += -DACCESS_RAW_DESCRIPTORS
-LOCAL_CFLAGS += -O3 -fstrict-aliasing -fprefetch-loop-arrays
+# Use safer optimization for debugging
+LOCAL_CFLAGS += -O1 -g -fno-omit-frame-pointer
+# Add bounds checking and stack protection
+LOCAL_CFLAGS += -fstack-protector-strong -D_FORTIFY_SOURCE=2
+# Add null pointer checks
+LOCAL_CFLAGS += -fno-delete-null-pointer-checks
 
 LOCAL_LDLIBS := -L$(SYSROOT)/usr/lib -ldl
 LOCAL_LDLIBS += -llog

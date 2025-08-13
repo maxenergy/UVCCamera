@@ -26,7 +26,12 @@
 # Note: Supporting GCC on NDK is already deprecated and GCC will be removed from NDK soon.
 #NDK_TOOLCHAIN_VERSION := 4.9
 
-APP_PLATFORM := android-14
-APP_ABI := armeabi armeabi-v7a x86 mips
-#APP_OPTIM := debug
-APP_OPTIM := release
+APP_PLATFORM := android-21
+APP_ABI := armeabi-v7a arm64-v8a
+# Enable debug symbols for crash debugging
+APP_OPTIM := debug
+# Keep debug symbols even in release builds
+APP_DEBUGGABLE := true
+# Enable address sanitizer for better crash detection
+# APP_CFLAGS := -fsanitize=address
+# APP_LDFLAGS := -fsanitize=address

@@ -46,7 +46,7 @@ import android.widget.Spinner;
 import com.serenegiant.usb.DeviceFilter;
 import com.serenegiant.usb.USBMonitor;
 
-import com.serenegiant.uvccamera.R;
+import com.serenegiant.usb.R;
 
 public class CameraDialog extends DialogFragment {
 	private static final String TAG = CameraDialog.class.getSimpleName();

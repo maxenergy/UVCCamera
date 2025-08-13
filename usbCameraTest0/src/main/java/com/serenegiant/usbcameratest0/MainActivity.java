@@ -112,10 +112,13 @@ public class MainActivity extends BaseActivity implements CameraDialog.CameraDia
 	private final OnClickListener mOnClickListener = new OnClickListener() {
 		@Override
 		public void onClick(final View view) {
+			if (DEBUG) Log.v(TAG, "Camera button clicked!");
 			if (mUVCCamera == null) {
+				if (DEBUG) Log.v(TAG, "mUVCCamera is null, showing dialog");
 				// XXX calling CameraDialog.showDialog is necessary at only first time(only when app has no permission).
 				CameraDialog.showDialog(MainActivity.this);
 			} else {
+				if (DEBUG) Log.v(TAG, "mUVCCamera is not null, destroying camera");
 				synchronized (mSync) {
 					mUVCCamera.destroy();
 					mUVCCamera = null;
@@ -130,14 +133,23 @@ public class MainActivity extends BaseActivity implements CameraDialog.CameraDia
 		public void onAttach(final UsbDevice device) {
 			if (DEBUG) Log.v(TAG, "onAttach:");
 			Toast.makeText(MainActivity.this, "USB_DEVICE_ATTACHED", Toast.LENGTH_SHORT).show();
+			// Only request permission for the first UVC device to avoid conflicts
+			if (mUVCCamera == null) {
+				if (DEBUG) Log.v(TAG, "Requesting permission for device: " + device.getDeviceName());
+				mUSBMonitor.requestPermission(device);
+			} else {
+				if (DEBUG) Log.v(TAG, "Camera already connected, ignoring device: " + device.getDeviceName());
+			}
 		}
 
 		@Override
 		public void onConnect(final UsbDevice device, final UsbControlBlock ctrlBlock, final boolean createNew) {
 			if (DEBUG) Log.v(TAG, "onConnect:");
 			synchronized (mSync) {
+				// If camera already exists, don't create another one to avoid conflicts
 				if (mUVCCamera != null) {
-					mUVCCamera.destroy();
+					if (DEBUG) Log.w(TAG, "Camera already exists, ignoring new connection");
+					return;
 				}
 				isActive = isPreview = false;
 			}

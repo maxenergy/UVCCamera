@@ -25,6 +25,7 @@ apply plugin: 'com.android.library'
 import org.apache.tools.ant.taskdefs.condition.Os
 
 android {
+	namespace 'com.serenegiant.usb'
 	compileSdkVersion versionCompiler
 	buildToolsVersion versionBuildTool
 
@@ -36,6 +37,10 @@ android {
     defaultConfig {
         minSdkVersion 14
 		targetSdkVersion versionTarget
+
+		ndk {
+			abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+		}
     }
 
     buildTypes {
@@ -86,10 +91,12 @@ clean.dependsOn 'ndkClean'
 dependencies {
     implementation fileTree(dir: new File(buildDir, 'libs'), include: '*.jar')
 
-	implementation "com.android.support:support-v4:${supportLibVersion}"
-	implementation "com.android.support:support-annotations:${supportLibVersion}"
+	implementation "androidx.annotation:annotation:1.7.1"
+	implementation "androidx.appcompat:appcompat:1.6.1"
+	implementation "androidx.legacy:legacy-support-v4:1.0.0"
 
 	implementation("com.serenegiant:common:${commonLibVersion}") {
 		exclude module: 'support-v4'
+		exclude module: 'appcompat-v7'
 	}
 }

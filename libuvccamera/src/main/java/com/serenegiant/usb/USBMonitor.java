@@ -167,7 +167,12 @@ public final class USBMonitor {
 			if (DEBUG) Log.i(TAG, "register:");
 			final Context context = mWeakContext.get();
 			if (context != null) {
-				mPermissionIntent = PendingIntent.getBroadcast(context, 0, new Intent(ACTION_USB_PERMISSION), 0);
+				// Android 12+ requires FLAG_IMMUTABLE or FLAG_MUTABLE for PendingIntent
+				int flags = 0;
+				if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+					flags = PendingIntent.FLAG_IMMUTABLE;
+				}
+				mPermissionIntent = PendingIntent.getBroadcast(context, 0, new Intent(ACTION_USB_PERMISSION), flags);
 				final IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
 				// ACTION_USB_DEVICE_ATTACHED never comes on some devices so it should not be added here
 				filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
@@ -660,12 +665,27 @@ public final class USBMonitor {
 		if (useNewAPI && BuildCheck.isAndroid5()) {
 			sb.append("#");
 			if (TextUtils.isEmpty(serial)) {
-				sb.append(device.getSerialNumber());	sb.append("#");	// API >= 21
+				try {
+					sb.append(device.getSerialNumber());	sb.append("#");	// API >= 21
+				} catch (SecurityException e) {
+					// No permission to access device serial number, use empty string
+					sb.append("");	sb.append("#");
+				}
 			}
-			sb.append(device.getManufacturerName());	sb.append("#");	// API >= 21
+			try {
+				sb.append(device.getManufacturerName());	sb.append("#");	// API >= 21
+			} catch (SecurityException e) {
+				// No permission to access device manufacturer name, use empty string
+				sb.append("");	sb.append("#");
+			}
 			sb.append(device.getConfigurationCount());	sb.append("#");	// API >= 21
 			if (BuildCheck.isMarshmallow()) {
-				sb.append(device.getVersion());			sb.append("#");	// API >= 23
+				try {
+					sb.append(device.getVersion());			sb.append("#");	// API >= 23
+				} catch (SecurityException e) {
+					// No permission to access device version, use empty string
+					sb.append("");	sb.append("#");
+				}
 			}
 		}
 //		if (DEBUG) Log.v(TAG, "getDeviceKeyName:" + sb.toString());
